@@ -65,7 +65,7 @@ function fallback(text){var a=document.createElement('textarea');a.value=text;a.
 function copy(text,message,b){function done(ok){say(ok?message:'Copy unavailable. Select the hook text to copy.');if(b)b.focus()}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true)},function(){done(fallback(text))})}else{done(fallback(text))}}
 document.getElementById('hook-list').addEventListener('click',function(e){var b=e.target;if(!b.hasAttribute('data-copy'))return;copy(b.parentNode.querySelector('.hook-text').textContent,'Copied.',b)});
 document.getElementById('copy-all').addEventListener('click',function(){var visible=rows.filter(function(row){return !row.hidden});if(!visible.length){say('No hooks to copy.');return}copy(visible.map(function(row){return row.querySelector('.hook-text').textContent}).join('\n'),visible.length+' hooks copied.',this)});
-window.noorHub={version:'1.1.0',hookCount:rows.length};render();
+window.noorHub={version:'1.2.0',hookCount:rows.length};render();
 })();
 </script><script>
 (function(){'use strict';
